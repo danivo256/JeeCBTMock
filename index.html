@@ -3,444 +3,399 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JEE Main 2026 - CBT Mock</title>
+    <title>JEE Main 2026 - CBT Mode</title>
     <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
-        :root {
-            --header-blue: #337ab7;
-            --orange-btn: #e38e2d;
-            --green-btn: #449d44;
-            --light-blue: #d9edf7;
-            --border-color: #ddd;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            background-color: #fff;
-        }
-
-        /* Header */
-        header {
-            background-color: var(--header-blue);
-            color: white;
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 50px;
-        }
-        .header-left { font-size: 18px; font-weight: bold; }
-        .header-right { display: flex; align-items: center; gap: 10px; }
-        .profile-img { width: 40px; height: 40px; background: #ddd; border-radius: 50%; }
-
-        /* Main Layout */
-        #main-container {
-            display: flex;
-            flex: 1;
-            overflow: hidden;
-        }
-
-        /* Left Side: Question Area */
-        #question-panel {
-            flex: 3;
-            display: flex;
-            flex-direction: column;
-            border-right: 2px solid #ccc;
-        }
-
-        #section-tabs {
-            background: #f8f9fa;
-            border-bottom: 1px solid #ccc;
-            padding: 5px 10px;
-            display: flex;
-            gap: 5px;
-        }
-        .tab-btn {
-            background: #fff;
-            border: 1px solid #ccc;
-            padding: 5px 15px;
-            cursor: pointer;
-            border-radius: 4px 4px 0 0;
-            font-weight: bold;
-            color: #337ab7;
-        }
-        .tab-btn.active {
-            background: var(--header-blue);
-            color: white;
-            border-color: var(--header-blue);
-        }
-
-        #question-header {
-            padding: 10px;
-            border-bottom: 1px solid #eee;
-            display: flex;
-            justify-content: space-between;
-            font-weight: bold;
-            color: #d9534f;
-        }
-
-        #question-body {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-            font-size: 16px;
-            line-height: 1.5;
-        }
-
-        .option-row {
-            display: flex;
-            align-items: flex-start;
-            margin: 10px 0;
-            padding: 5px;
-            cursor: pointer;
-        }
-        .option-row:hover { background-color: #f5f5f5; }
-        .option-radio { margin-right: 10px; margin-top: 5px; }
-
-        /* Footer Navigation */
-        #footer-nav {
-            padding: 10px 20px;
-            border-top: 1px solid #ccc;
-            background: #f8f9fa;
-            display: flex;
-            justify-content: space-between;
-        }
-        .btn {
-            padding: 8px 15px;
-            border: 1px solid transparent;
-            border-radius: 4px;
-            color: white;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .btn-success { background-color: var(--green-btn); border-color: #398439; }
-        .btn-primary { background-color: var(--header-blue); border-color: #2e6da4; }
-        .btn-default { background-color: #fff; color: #333; border-color: #ccc; }
-        .btn-warning { background-color: var(--orange-btn); border-color: #d43f3a; }
-
-        /* Right Side: Palette */
-        #right-panel {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: #eef3f7;
-            max-width: 350px;
-            min-width: 300px;
-        }
-
-        #timer-box {
-            background: #fff;
-            padding: 10px;
-            text-align: center;
-            font-size: 20px;
-            font-weight: bold;
-            border-bottom: 1px solid #ccc;
-        }
+        :root { --ntablue: #337ab7; --ntagreen: #5cb85c; --ntared: #d9534f; --ntapurple: #7b4397; --ntaorange: #e38e2d; }
+        body { font-family: Arial, sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; user-select: none; }
         
-        #candidate-box {
-            background: #daeef3;
-            padding: 10px;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            border-bottom: 1px solid #ccc;
-        }
+        /* HEADER */
+        header { background: var(--ntablue); color: white; padding: 0 15px; height: 60px; display: flex; justify-content: space-between; align-items: center; }
+        .h-left { font-size: 18px; font-weight: bold; }
+        .h-right { display: flex; align-items: center; gap: 15px; }
+        .timer-box { background: black; color: white; padding: 5px 10px; font-size: 20px; font-weight: bold; border-radius: 4px; }
 
-        #palette-legend {
-            padding: 10px;
-            background: #fff;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5px;
-            font-size: 11px;
-            border-bottom: 1px solid #ccc;
-        }
-        .legend-item { display: flex; align-items: center; gap: 5px; }
-        .legend-icon { 
-            width: 25px; height: 25px; 
-            display: flex; justify-content: center; align-items: center;
-            border-radius: 50%; /* NTA uses squares mostly now but lets stick to shape */
-            color: white; font-size: 10px;
-        }
-
-        /* Palette Grid */
-        #question-grid {
-            flex: 1;
-            overflow-y: auto;
-            padding: 10px;
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-            align-content: start;
-        }
-        .q-btn {
-            width: 40px; height: 35px;
-            background: #fff;
-            border: 1px solid #ccc;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            font-weight: bold;
-            color: #333;
-            position: relative;
-            border-radius: 4px; /* Slight rounded corners */
-        }
+        /* MAIN LAYOUT */
+        #container { display: flex; flex: 1; height: calc(100vh - 60px); }
         
-        /* Status Colors */
-        .q-btn.not-visited { background: #fff; color: #000; } /* Gray/White */
-        .q-btn.not-answered { 
-            background: #d9534f; color: white; border-color: #d43f3a;
-            clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%); /* NTA Shapeish */
-            border-radius: 0;
-            height: 40px;
-        }
-        .q-btn.answered { 
-            background: #5cb85c; color: white; border-color: #4cae4c; 
-            clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%);
-            border-radius: 0;
-            height: 40px;
-        }
-        .q-btn.review { 
-            background: #7b4397; color: white; border-color: #7b4397; 
-            border-radius: 50%;
-        }
-        .q-btn.review-answered {
-            background: #7b4397; color: white; border-color: #7b4397;
-            border-radius: 50%;
-        }
-        .q-btn.review-answered::after {
-            content: "✔";
-            position: absolute;
-            bottom: -2px;
-            right: -2px;
-            font-size: 10px;
-            color: #5cb85c;
-            background: white;
-            border-radius: 50%;
-            padding: 1px;
-        }
-
-        #palette-footer {
-            padding: 10px;
-            background: #eef3f7;
-            border-top: 1px solid #ccc;
-            text-align: center;
-        }
-
-        /* Utility */
-        .hidden { display: none !important; }
+        /* LEFT: QUESTION AREA */
+        #q-area { flex: 75%; display: flex; flex-direction: column; border-right: 1px solid #ccc; background: white; }
         
-        .question-img-placeholder {
-            border: 1px dashed #666;
-            background: #f9f9f9;
-            padding: 20px;
-            text-align: center;
-            margin: 10px 0;
-            color: #555;
-        }
+        #section-bar { display: flex; background: #f9f9f9; border-bottom: 1px solid #ddd; height: 40px; }
+        .sec-tab { flex: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; border-right: 1px solid #ddd; font-weight: bold; color: #555; background: #eee; }
+        .sec-tab.active { background: var(--ntablue); color: white; }
+        .sec-tab:hover { background: #ddd; }
+        .sec-tab.active:hover { background: #286090; }
+
+        #q-header { padding: 10px 20px; border-bottom: 2px solid #333; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .q-type { color: var(--ntablue); font-weight: bold; }
+        .q-status { font-weight: bold; color: red; }
+
+        #q-content { flex: 1; padding: 20px; overflow-y: auto; font-size: 18px; line-height: 1.6; }
+        .opt-row { display: flex; gap: 10px; padding: 10px; cursor: pointer; border: 1px solid transparent; margin-bottom: 5px; }
+        .opt-row:hover { background: #f0f8ff; border-color: #bce8f1; }
+        .opt-radio { transform: scale(1.5); margin-top: 5px; cursor: pointer; }
+        .num-input { padding: 8px; font-size: 18px; width: 150px; border: 2px solid #333; border-radius: 4px; }
+
+        /* FOOTER NAV */
+        #q-footer { padding: 10px 20px; background: #f9f9f9; border-top: 1px solid #ccc; display: flex; justify-content: space-between; height: 50px; align-items: center; }
+        .btn { padding: 8px 16px; border: none; cursor: pointer; font-weight: bold; color: white; border-radius: 2px; font-size: 14px; text-transform: uppercase; }
+        .btn-save { background: var(--ntagreen); }
+        .btn-rev { background: var(--ntaorange); }
+        .btn-clear { background: #fff; border: 1px solid #ccc; color: black; }
+        .btn-next { background: #ddd; color: #333; margin-left: 10px; }
+
+        /* RIGHT: PALETTE */
+        #sidebar { flex: 25%; display: flex; flex-direction: column; background: #e6f7ff; min-width: 280px; border-left: 5px solid #eee; }
         
-        input[type="number"] {
-            padding: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            width: 200px;
+        #profile { padding: 10px; background: #daeef3; display: flex; gap: 10px; align-items: center; border-bottom: 1px solid #aaa; }
+        .p-pic { width: 50px; height: 50px; background: #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #666; border: 1px solid #999; }
+        
+        #legend { padding: 5px; background: white; font-size: 11px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; border-bottom: 1px solid #ccc; }
+        .lg-item { display: flex; align-items: center; gap: 5px; }
+        .lg-box { width: 18px; height: 18px; display: inline-block; border: 1px solid #333; text-align: center; line-height: 16px; color: white; font-size: 10px; }
+
+        #palette-box { flex: 1; padding: 10px; overflow-y: auto; background: #e6f7ff; }
+        .grid-title { background: var(--ntablue); color: white; padding: 5px; font-weight: bold; text-align: center; margin-bottom: 10px; }
+        
+        #p-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .p-btn { height: 35px; background: white; border: 1px solid #ccc; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; position: relative; }
+        .p-btn:hover { background: #eee; }
+
+        /* STATUS STYLES */
+        .st-1 { background: #d9534f; color: white; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); } /* Not Ans */
+        .st-2 { background: #5cb85c; color: white; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%); } /* Ans */
+        .st-3 { background: #7b4397; color: white; border-radius: 50%; } /* Marked */
+        .st-4 { background: #7b4397; color: white; border-radius: 50%; } /* Ans+Marked */
+        .st-4::after { content: "✔"; position: absolute; bottom: -2px; right: -2px; background: #5cb85c; color: white; border-radius: 50%; font-size: 10px; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; }
+
+        #submit-box { padding: 15px; background: #daeef3; border-top: 1px solid #aaa; }
+        .btn-sub { width: 100%; background: #222; color: white; padding: 10px; font-size: 16px; border: none; cursor: pointer; }
+        .btn-sub:hover { background: black; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #container { flex-direction: column; }
+            #q-area { flex: 1; height: 60%; }
+            #sidebar { height: 40%; border-left: none; border-top: 5px solid #eee; }
         }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="header-left">JEE Main 2026 - Shift 1 (28th Jan)</div>
-    <div class="header-right">
-        <span>Time Left: <span id="timer">180:00</span></span>
-        <div class="profile-img"></div>
-        <div style="font-size: 12px; line-height: 1.2;">
-            <div>Candidate Name</div>
-            <div>Roll No: 2026001</div>
-        </div>
+    <div class="h-left">JEE Main 2026 (Shift-II)</div>
+    <div class="h-right">
+        <span>Time Left:</span>
+        <div class="timer-box" id="timer">03:00:00</div>
     </div>
 </header>
 
-<div id="main-container">
-    <div id="question-panel">
-        <div id="section-tabs">
-            <button class="tab-btn active" onclick="switchSection('Mathematics')">Mathematics</button>
-            <button class="tab-btn" onclick="switchSection('Physics')">Physics</button>
-            <button class="tab-btn" onclick="switchSection('Chemistry')">Chemistry</button>
+<div id="container">
+    <div id="q-area">
+        <div id="section-bar">
+            <div class="sec-tab active" onclick="changeSection('Mathematics')">Mathematics</div>
+            <div class="sec-tab" onclick="changeSection('Physics')">Physics</div>
+            <div class="sec-tab" onclick="changeSection('Chemistry')">Chemistry</div>
         </div>
-        
-        <div id="question-header">
-            <span id="q-number-display">Question 1</span>
+
+        <div id="q-header">
+            <div style="font-size: 20px; font-weight: bold;" id="q-num">Question 1</div>
             <div>
-                <span id="q-type-display">Type: MCQ</span> | 
-                <span id="q-status-display" style="color:red;">Not Answered</span>
+                <span class="q-type" id="q-type">MCQ</span> | 
+                <span class="q-status" id="q-status">Not Answered</span>
             </div>
         </div>
 
-        <div id="question-body">
-            <div id="q-text">Loading...</div>
-            <div id="q-options"></div>
+        <div id="q-content">
+            <div id="question-text">Loading...</div>
+            <br>
+            <div id="options-area"></div>
         </div>
 
-        <div id="footer-nav">
+        <div id="q-footer">
             <div>
-                <button class="btn btn-default" onclick="clearResponse()">Clear Response</button>
-                <button class="btn btn-warning" onclick="markForReview()">Mark for Review & Next</button>
+                <button class="btn btn-save" onclick="saveAndNext()">Save & Next</button>
+                <button class="btn btn-clear" onclick="clearResp()">Clear</button>
+                <button class="btn btn-rev" onclick="markReview()">Save & Mark for Review</button>
             </div>
             <div>
-                <button class="btn btn-success" onclick="saveAndNext()">Save & Next</button>
+                <button class="btn btn-next" onclick="nextQ()">Next >></button>
             </div>
         </div>
     </div>
 
-    <div id="right-panel">
-        <div id="candidate-box">
-            <div class="profile-img"></div>
-            <div>
-                <strong>Candidate Name</strong><br>
-                <span style="font-size:12px; color:#555;">Subject: B. Tech</span>
+    <div id="sidebar">
+        <div id="profile">
+            <div class="p-pic">IMG</div>
+            <div style="line-height: 1.2;">
+                <div style="font-weight: bold;">MD SHARIQUE KEYAM</div>
+                <div style="font-size: 12px;">Roll: WB100313401</div>
             </div>
         </div>
-        
-        <div id="timer-box" style="background: #337ab7; color: white;">
-            Timer: <span id="countdown">03:00:00</span>
+
+        <div id="legend">
+            <div class="lg-item"><span class="lg-box" style="background:white; color:black; border:1px solid #ccc">1</span> Not Visited</div>
+            <div class="lg-item"><span class="lg-box" style="background:#d9534f; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);">1</span> Not Answered</div>
+            <div class="lg-item"><span class="lg-box" style="background:#5cb85c; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);">1</span> Answered</div>
+            <div class="lg-item"><span class="lg-box" style="background:#7b4397; border-radius:50%">1</span> Marked</div>
         </div>
 
-        <div id="palette-legend">
-            <div class="legend-item"><div class="legend-icon" style="background:#fff; border:1px solid #ccc; color:#000;">0</div> Not Visited</div>
-            <div class="legend-item"><div class="legend-icon" style="background:#d9534f; clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%); border-radius:0;">0</div> Not Answered</div>
-            <div class="legend-item"><div class="legend-icon" style="background:#5cb85c; clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%); border-radius:0;">0</div> Answered</div>
-            <div class="legend-item"><div class="legend-icon" style="background:#7b4397; border-radius:50%;">0</div> Marked</div>
-            </div>
-
-        <div style="background: #337ab7; color: white; padding: 5px 10px; font-weight: bold;">
-            Question Palette
+        <div id="palette-box">
+            <div class="grid-title">Question Palette</div>
+            <div id="p-grid">
+                </div>
         </div>
 
-        <div id="question-grid">
-            </div>
-
-        <div id="palette-footer">
-            <button class="btn btn-primary" onclick="submitExam()" style="width: 100%;">SUBMIT</button>
+        <div id="submit-box">
+            <button class="btn-sub" onclick="submitTest()">SUBMIT</button>
         </div>
     </div>
 </div>
 
 <script>
-    // --- Data Extraction from User File ---
-    // Organized by Subject. IDs are sequential for simplicity in grid.
-    // Sections: Math (1-25), Physics (26-50), Chem (51-75) approximately.
-    
+    // --- 75 QUESTIONS DATA ---
     const db = [
-        // --- MATHEMATICS ---
-        {
-            id: 1, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "If $$g(x)=3x^{2}+2x-3$$, $$f(0)=-3$$ and $$4g(f(x))=3x^{2}-32x+72$$ then $$f(g(2))$$ is equal to:",
-            options: ["1", "$$-\\frac{25}{6}$$", "$$2-\\frac{7}{2}$$", "$$\\frac{25}{6}$$"]
-        },
-        {
-            id: 2, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "Let $$y=x$$ be the equation of a chord of the circle $$C_{1}$$ (in the closed half-plane $$x\\ge0$$) of diameter 10 passing through the origin. Let $$C_{2}$$ be another circle described on the given chord as its diameter. If the equation of the chord of the circle $$C_{2}$$, which passes through the point (2, 3) and is farthest from the center of $$C_{2}$$, is $$x+ay+b=0$$ then $$a-b$$ is equal to:",
-            options: ["$$-2$$", "10", "$$-6$$", "6"]
-        },
-        {
-            id: 3, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "Let $$S=\\{x^{3}+ax^{2}+bx+c : a, b, c \\in N \\text{ and } a, b, c \\le 20\\}$$ be a set of polynomials. Then the number of polynomials in S, which are divisible by $$x^{2}+2$$, is:",
-            options: ["120", "10", "20", "6"]
-        },
-        {
-            id: 4, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "The mean and variance of 10 observations are 9 and 34.2, respectively. If 8 of these observations are 2, 3, 5, 10, 11, 13, 15, 21, then the mean deviation about the median of all the 10 observations is:",
-            options: ["4", "6", "5", "7"]
-        },
-        {
-            id: 5, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "Let $$y=y(x)$$ be the solution of the differential equation $$x \\frac{dy}{dx} - \\sin(2y) = x^{3}(2-x^{3})\\cos^{2}y$$, $$x \\ne 0$$. If $$y(2)=0$$ then $$\\tan(y(1))$$ is equal to:",
-            options: ["$$\\frac{3}{4}$$", "$$-\\frac{3}{4}$$", "$$\\frac{7}{4}$$", "$$-\\frac{7}{4}$$"]
-        },
-        {
-            id: 6, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "A bag contains 10 balls out of which $$k$$ are red and $$(10-k)$$ are black, where $$0 \\le k \\le 10$$. If three balls are drawn at random without replacement and all of them are found to be black, then the probability that the bag contains 1 red and 9 black balls is:",
-            options: ["$$\\frac{7}{11}$$", "$$\\frac{7}{55}$$", "$$\\frac{14}{55}$$", "$$\\frac{7}{110}$$"]
-        },
-        {
-            id: 7, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "The common difference of the A.P.: $$a_1, a_2, ..., a_m$$ is 13 more than the common difference of the A.P.: $$b_1, b_2, ..., b_n$$. If $$b_{31}=-277$$, $$b_{43}=-385$$ and $$a_{78}=327$$, then $$a_1$$ is equal to:",
-            options: ["16", "19", "24", "21"]
-        },
-         {
-            id: 8, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "The value of $$\\sum_{k=1}^{\\infty}(-1)^{k+1}\\left(\\frac{k(k+1)}{k!}\\right)$$ is:",
-            options: ["$$1/e$$", "$$2/e$$", "$$\\sqrt{e}$$", "$$e/2$$"]
-        },
-        {
-            id: 9, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "If the distances of the point (1, 2, a) from the line $$\\frac{x-1}{1}=\\frac{y}{2}=\\frac{z-1}{1}$$ and $$L_1: \\frac{x-1}{3}=\\frac{y-2}{4}=\\frac{z-a}{b}$$ along the line $$L_2: \\frac{x-1}{1}=\\frac{y-2}{4}=\\frac{z-a}{c}$$ are equal, then $$a+b+c$$ is equal to:",
-            options: ["5", "6", "4", "7"]
-        },
-        {
-            id: 10, subject: "Mathematics", type: "MCQ", section: "Section A",
-            text: "For three unit vectors $$\\vec{a}, \\vec{b}, \\vec{c}$$ satisfying $$|\\vec{a}-\\vec{b}|^{2}+|\\vec{b}-\\vec{c}|^{2}+|\\vec{c}-\\vec{a}|^{2}=9$$ and $$|2\\vec{a}+k\\vec{b}+k\\vec{c}|=3$$, the positive value of $$k$$ is:",
-            options: ["3", "6", "4", "5"]
-        },
-        // ... Skip to Numerics for variety
-        {
-            id: 21, subject: "Mathematics", type: "SA", section: "Section B",
-            text: "In a G.P., if the product of the first three terms is 27 and the set of all possible values for the sum of its first three terms is $$\\mathbb{R}-(a,b)$$, then $$a^{2}+b^{2}$$ is equal to:",
-            options: [] // SA has no options
-        },
+        // MATH (1-20 MCQ, 21-25 Num)
+        {id:1, sub:"Mathematics", type:"MCQ", q:"If $$g(x)=3x^{2}+2x-3$$, $$f(0)=-3$$ and $$4g(f(x))=3x^{2}-32x+72$$ then $$f(g(2))$$ is equal to:", o:["1", "$$-\\frac{25}{6}$$", "$$2-\\frac{7}{2}$$", "$$\\frac{25}{6}$$"]},
+        {id:2, sub:"Mathematics", type:"MCQ", q:"Let $$y=x$$ be the equation of a chord of circle $$C_1$$ (diameter 10). $$C_2$$ described on chord. Eq of chord of $$C_2$$ passing (2,3) farthest from center is $$x+ay+b=0$$. $$a-b$$ is:", o:["-2", "10", "-6", "6"]},
+        {id:3, sub:"Mathematics", type:"MCQ", q:"Set S polynomials $$x^3+ax^2+bx+c$$. Divisible by $$x^2+2$$. Count:", o:["120", "10", "20", "6"]},
+        {id:4, sub:"Mathematics", type:"MCQ", q:"Mean 9, Var 34.2. Obs: 2,3,5,10,11,13,15,21. Mean dev about median:", o:["4", "6", "5", "7"]},
+        {id:5, sub:"Mathematics", type:"MCQ", q:"$$x \\frac{dy}{dx} - \\sin 2y = x^3(2-x^3)\\cos^2y$$. $$y(2)=0$$. $$\\tan(y(1))$$:", o:["3/4", "-3/4", "7/4", "-7/4"]},
+        {id:6, sub:"Mathematics", type:"MCQ", q:"Bag 10 balls. k red. 3 drawn black. Prob(1 red, 9 black):", o:["7/11", "7/55", "14/55", "7/110"]},
+        {id:7, sub:"Mathematics", type:"MCQ", q:"AP $$a_i$$ vs $$b_i$$. $$b_{31}=-277, a_{78}=327$$. $$a_1$$:", o:["16", "19", "24", "21"]},
+        {id:8, sub:"Mathematics", type:"MCQ", q:"Sum $$\\sum (-1)^{k+1} \\frac{k(k+1)}{k!}$$:", o:["1/e", "2/e", "root(e)", "e/2"]},
+        {id:9, sub:"Mathematics", type:"MCQ", q:"Dist (1,2,a) from lines equal. a+b+c:", o:["5", "6", "4", "7"]},
+        {id:10, sub:"Mathematics", type:"MCQ", q:"Vectors a,b,c. Relation given. Positive k:", o:["3", "6", "4", "5"]},
+        {id:11, sub:"Mathematics", type:"MCQ", q:"Limit log(sec product). Value:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:12, sub:"Mathematics", type:"MCQ", q:"Complex z. $$|z-6|=5$$. Value expression:", o:["37", "42", "50", "61"]},
+        {id:13, sub:"Mathematics", type:"MCQ", q:"Trig identity given. tan A, B, C relation:", o:["GP", "GP mixed", "AP", "AP mixed"]},
+        {id:14, sub:"Mathematics", type:"MCQ", q:"Area region xy<8 etc:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:15, sub:"Mathematics", type:"MCQ", q:"Roots alpha beta. Lambda sum:", o:["8", "6", "4", "2"]},
+        {id:16, sub:"Mathematics", type:"MCQ", q:"Permutation 9 digit. x vs y:", o:["21x=4y", "45x=7y", "56x=9y", "29x=5y"]},
+        {id:17, sub:"Mathematics", type:"MCQ", q:"Matrices A,B,C. x1+x2:", o:["4", "0", "-2", "2"]},
+        {id:18, sub:"Mathematics", type:"MCQ", q:"Triangle ABC orthocenter origin. A coords:", o:["2", "4", "5", "3"]},
+        {id:19, sub:"Mathematics", type:"MCQ", q:"Integral cos/sin. f(pi/6)-f(pi/4):", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:20, sub:"Mathematics", type:"MCQ", q:"Polynomial functional eq. Integral 0 to 3:", o:["5/3", "27/2", "33/2", "41/3"]},
+        {id:21, sub:"Mathematics", type:"SA", q:"GP product 27. Sum range. a^2+b^2:", o:[]},
+        {id:22, sub:"Mathematics", type:"SA", q:"Inverse trig eq solutions:", o:[]},
+        {id:23, sub:"Mathematics", type:"SA", q:"Hyperbola/Ellipse eccentricity relation:", o:[]},
+        {id:24, sub:"Mathematics", type:"SA", q:"Summation integral mod sin:", o:[]},
+        {id:25, sub:"Mathematics", type:"SA", q:"Vector 3a-4b value:", o:[]},
         
-        // --- PHYSICS ---
-        {
-            id: 26, subject: "Physics", type: "MCQ", section: "Section A",
-            text: "The electric current in the circuit is given as $$i=i_{0}(t/T)$$. The r.m.s current for the period $$t=0$$ to $$t=T$$ is:",
-            options: ["$$i_{0}$$", "$$\\frac{i_{0}}{\\sqrt{6}}$$", "$$\\frac{i_{0}}{\\sqrt{2}}$$", "$$\\frac{i_{0}}{\\sqrt{3}}$$"]
-        },
-        {
-            id: 27, subject: "Physics", type: "MCQ", section: "Section A",
-            text: "The magnitudes of power of a biconvex lens (refractive index 1.5) and that of a plano-concave lens (refractive index 1.7) are same. If the curvature of plano-concave lens exactly matches with the curvature of back surface of the biconvex lens, then ratio of radius of curvature of front and back surface of the biconvex lens is:",
-            options: ["5:2", "5:12", "12:5", "2:5"]
-        },
-        {
-            id: 28, subject: "Physics", type: "MCQ", section: "Section A",
-            text: "An atom $${}_{3}^{8}X$$ is bombarded by shower of fundamental particles and in 10 s this atom absorbed 10 electrons, 10 protons and 9 neutrons. The percentage growth in the surface area of the nucleons is recorded by:",
-            options: ["150%", "250%", "900%", "225%"]
-        },
-        {
-            id: 29, subject: "Physics", type: "MCQ", section: "Section A",
-            text: "Given below are two statements:<br>Statement I: A plane wave after passing through prism remains as plane wave but passing through small pin hole may become spherical wave.<br>Statement II: The curvature of a spherical wave emerging from a slit will increase for increasing slit width.",
-            options: ["Both Statement I and Statement II are false", "Both Statement I and Statement II are true", "Statement I is false but Statement II is true", "Statement I is true but Statement II is false"]
-        },
-        {
-            id: 30, subject: "Physics", type: "MCQ", section: "Section A",
-            text: "When both jaws of vernier callipers touch each other, zero mark of the vernier scale is right to zero mark of main scale, $$4^{th}$$ mark on vernier scale coincides with certain mark on the main scale. While measuring the length of a cylinder, observer observes 15 divisions on main scale and $$5^{th}$$ division of vernier scale coincides with a main scale division. Measured length of cylinder is ____ mm. (Least count of Vernier calliper = 0.1 mm)",
-            options: ["15.4", "15.5", "15.9", "15.1"]
-        },
-         {
-            id: 34, subject: "Physics", type: "MCQ", section: "Section A",
-            text: "Three long straight wires carrying current are arranged mutually parallel. Wire P (3A up), Q (1A down), R (2A down). Distance PQ=3cm, QR=2cm. The force experienced by 15 cm length of wire Q is: ($$\\mu_{0}=4\\pi\\times10^{-7}T.m/A$$)",
-            options: ["$$6\\times10^{-7}N$$ towards P", "$$6\\times10^{-6}N$$ towards P", "$$6\\times10^{-7}N$$ towards R", "$$6\\times10^{-6}N$$ towards R"]
-        },
-        {
-            id: 40, subject: "Physics", type: "MCQ", section: "Section A",
-            text: "A particle of mass m falls from rest through a resistive medium having resistive force $$F=-kv$$, where v is velocity. Which graph represents velocity (v) versus time (t)?",
-            options: ["Curve increasing with decreasing slope to asymptote (Saturation)", "Curve increasing exponentially", "Straight line increasing", "Curve decreasing"]
-        },
-        {
-            id: 46, subject: "Physics", type: "SA", section: "Section B",
-            text: "A convex lens of refractive index 1.5 and focal length $$f=18$$ cm is immersed in water. The difference in focal lengths of the given lens when it is in water and in air is $$\\alpha \\times f$$. The value of $$\\alpha$$ is (Refractive index of water = 4/3):",
-            options: []
-        },
+        // PHYSICS (26-45 MCQ, 46-50 Num)
+        {id:26, sub:"Physics", type:"MCQ", q:"Current i=i0(t/T). RMS:", o:["i0", "i0/root6", "i0/root2", "i0/root3"]},
+        {id:27, sub:"Physics", type:"MCQ", q:"Lens power biconvex/plano-concave. Ratio:", o:["5:2", "5:12", "12:5", "2:5"]},
+        {id:28, sub:"Physics", type:"MCQ", q:"Atom absorb particles. % growth surface area:", o:["150%", "250%", "900%", "225%"]},
+        {id:29, sub:"Physics", type:"MCQ", q:"Wave optics statements:", o:["Both False", "Both True", "I False", "I True"]},
+        {id:30, sub:"Physics", type:"MCQ", q:"Vernier Caliper reading:", o:["15.4", "15.5", "15.9", "15.1"]},
+        {id:31, sub:"Physics", type:"MCQ", q:"Potentiometer internal res:", o:["12", "4", "6", "3"]},
+        {id:32, sub:"Physics", type:"MCQ", q:"Water drops falling. Height 4th drop:", o:["4.0", "3.8", "4.2", "2.5"]},
+        {id:33, sub:"Physics", type:"MCQ", q:"EM Wave E field given. Refractive index:", o:["1.7", "1.5", "1.2", "2"]},
+        {id:34, sub:"Physics", type:"MCQ", q:"Force on wire Q (3 wires):", o:["6e-7 P", "6e-6 P", "6e-7 R", "6e-6 R"]},
+        {id:35, sub:"Physics", type:"MCQ", q:"Young's modulus ratio x:3:", o:["5", "4", "2", "1"]},
+        {id:36, sub:"Physics", type:"MCQ", q:"Torque on discs. Angular acc:", o:["22", "100", "27", "11"]},
+        {id:37, sub:"Physics", type:"MCQ", q:"Cells series/parallel current same. r:", o:["9", "3", "6", "4"]},
+        {id:38, sub:"Physics", type:"MCQ", q:"Temp vs Heat graph water:", o:["Graph 1", "Graph 2", "Graph 3", "Graph 4"]},
+        {id:39, sub:"Physics", type:"MCQ", q:"Diode circuit current:", o:["11.7", "17.6", "20.15", "18.8"]},
+        {id:40, sub:"Physics", type:"MCQ", q:"Resistive force -kv. v-t graph:", o:["Graph 1", "Graph 2", "Graph 3", "Graph 4"]},
+        {id:41, sub:"Physics", type:"MCQ", q:"Thermodynamics Work done:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:42, sub:"Physics", type:"MCQ", q:"Magnetic field axis vs center:", o:["4", "8", "2root2", "2"]},
+        {id:43, sub:"Physics", type:"MCQ", q:"Block inclined plane friction:", o:["7.5", "15", "25", "12.5"]},
+        {id:44, sub:"Physics", type:"MCQ", q:"Ice water mix temp:", o:["15", "10", "11.6", "6.67"]},
+        {id:45, sub:"Physics", type:"MCQ", q:"Work done charges triangle:", o:["5.4", "27", "3.3", "2.7"]},
+        {id:46, sub:"Physics", type:"SA", q:"Lens in water focal length change:", o:[]},
+        {id:47, sub:"Physics", type:"SA", q:"Radius of gyration sphere:", o:[]},
+        {id:48, sub:"Physics", type:"SA", q:"SHM PE max time:", o:[]},
+        {id:49, sub:"Physics", type:"SA", q:"Resistor bridge equiv:", o:[]},
+        {id:50, sub:"Physics", type:"SA", q:"De Broglie wavelength ratio:", o:[]},
 
-        // --- CHEMISTRY ---
-        {
-            id: 51, subject: "Chemistry", type: "MCQ", section: "Section A",
-            text: "Given below are two statements:<br>Statement I: Griss-Ilosvay test is used for the detection of nitrite ion, which involves the use of sulphanilic acid and $$\\alpha$$-naphthylamine reagent.<br>Statement II: In the above test, sulphanilic acid is diazotized by the acidified nitrite ion, which on further coupling with $$\\alpha$$-naphthylamine forms an azo-dye.",
-            options: ["Statement I is false but Statement II is true", "Both Statement I and Statement II a
+        // CHEM (51-70 MCQ, 71-75 Num)
+        {id:51, sub:"Chemistry", type:"MCQ", q:"Griss-Ilosvay test statements:", o:["I False", "Both True", "Both False", "I True"]},
+        {id:52, sub:"Chemistry", type:"MCQ", q:"Stability carbanions:", o:["Order 1", "Order 2", "Order 3", "Order 4"]},
+        {id:53, sub:"Chemistry", type:"MCQ", q:"Coloured ions / Reducing agent:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:54, sub:"Chemistry", type:"MCQ", q:"Org Rxn NaOI ppt:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:55, sub:"Chemistry", type:"MCQ", q:"Bond lengths / Bond order:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:56, sub:"Chemistry", type:"MCQ", q:"Ideal gas isothermal exp work:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:57, sub:"Chemistry", type:"MCQ", q:"Buffer pH calc:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:58, sub:"Chemistry", type:"MCQ", q:"Group 15 hydrides:", o:["A,B,C,D", "A,B,C", "B,C", "A,D"]},
+        {id:59, sub:"Chemistry", type:"MCQ", q:"Separation nitrophenols:", o:["Simple Dist", "Sublimation", "Frac Dist", "Steam Dist"]},
+        {id:60, sub:"Chemistry", type:"MCQ", q:"Period 4 atomic radii:", o:["K & Se", "K & Br", "Rb & Br", "Na & Cl"]},
+        {id:61, sub:"Chemistry", type:"MCQ", q:"Vapour pressure ideal soln:", o:["600, 400", "500, 200", "400, 300", "300, 200"]},
+        {id:62, sub:"Chemistry", type:"MCQ", q:"Peroxide effect mechanism:", o:["A,B,D", "C,D,E", "A,C,E", "A,E"]},
+        {id:63, sub:"Chemistry", type:"MCQ", q:"Balmer series wavenumbers:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:64, sub:"Chemistry", type:"MCQ", q:"Kinetics t1/8 ratio:", o:["3", "30", "9", "0.9"]},
+        {id:65, sub:"Chemistry", type:"MCQ", q:"Hoffman bromamide rxn:", o:["Rxn 1", "Rxn 2", "Rxn 3", "Rxn 4"]},
+        {id:66, sub:"Chemistry", type:"MCQ", q:"Kolbe reaction product props:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:67, sub:"Chemistry", type:"MCQ", q:"2s orbital node graph:", o:["C", "D", "B", "A"]},
+        {id:68, sub:"Chemistry", type:"MCQ", q:"Isomers tests:", o:["A,B,D,E", "C,E", "A,E", "A,C,E"]},
+        {id:69, sub:"Chemistry", type:"MCQ", q:"Ni complexes magnetism:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:70, sub:"Chemistry", type:"MCQ", q:"Pentapeptide sequence:", o:["Opt 1", "Opt 2", "Opt 3", "Opt 4"]},
+        {id:71, sub:"Chemistry", type:"SA", q:"Titration KMnO4 KI:", o:[]},
+        {id:72, sub:"Chemistry", type:"SA", q:"pH weak acid:", o:[]},
+        {id:73, sub:"Chemistry", type:"SA", q:"Coordination isomers count:", o:[]},
+        {id:74, sub:"Chemistry", type:"SA", q:"Carius method %H:", o:[]},
+        {id:75, sub:"Chemistry", type:"SA", q:"Nernst equation n:", o:[]}
+    ];
+
+    // STATE
+    let currentQ = 1;
+    let currentSub = "Mathematics";
+    let answers = {}; // { id: val }
+    let status = {}; // { id: code } 0:NV, 1:NA, 2:Ans, 3:Mark, 4:AnsMark
+
+    // INIT
+    window.onload = function() {
+        startTimer();
+        initGrid();
+        loadQ(1);
+    };
+
+    function startTimer() {
+        let t = 10800; // 3 hrs
+        setInterval(() => {
+            t--;
+            let h = Math.floor(t/3600);
+            let m = Math.floor((t%3600)/60);
+            let s = t%60;
+            document.getElementById('timer').innerText = 
+                `${h<10?'0'+h:h}:${m<10?'0'+m:m}:${s<10?'0'+s:s}`;
+        }, 1000);
+    }
+
+    function initGrid() {
+        // Init all as Not Visited (0)
+        for(let i=1; i<=75; i++) status[i] = 0;
+        renderPalette();
+    }
+
+    function changeSection(sub) {
+        currentSub = sub;
+        document.querySelectorAll('.sec-tab').forEach(e => {
+            e.classList.toggle('active', e.innerText === sub);
+        });
+        // Find first Q of this subject
+        let first = db.find(q => q.sub === sub).id;
+        loadQ(first);
+    }
+
+    function loadQ(id) {
+        // Update previous Q status to Red (Not Answered) if it was Not Visited
+        if (status[currentQ] === 0) status[currentQ] = 1;
+        // Current Q becomes Not Answered if 0
+        if (status[id] === 0) status[id] = 1;
+
+        currentQ = id;
+        
+        // Find Object
+        let qObj = db.find(q => q.id === id);
+        if(qObj.sub !== currentSub) changeSection(qObj.sub);
+
+        // UI Update
+        document.getElementById('q-num').innerText = `Question ${id}`;
+        document.getElementById('q-type').innerText = qObj.type;
+        
+        // Status Text
+        let stText = "Not Answered";
+        let stColor = "red";
+        if (status[id] === 2 || status[id] === 4) { stText = "Answered"; stColor = "green"; }
+        else if (status[id] === 3) { stText = "Marked for Review"; stColor = "purple"; }
+        document.getElementById('q-status').innerHTML = `<span style="color:${stColor}">${stText}</span>`;
+
+        // Render Question
+        document.getElementById('question-text').innerHTML = qObj.q;
+        
+        // Render Options
+        let html = '';
+        if (qObj.type === "MCQ") {
+            qObj.o.forEach((opt, idx) => {
+                let checked = answers[id] == (idx+1) ? 'checked' : '';
+                html += `<div class="opt-row" onclick="clickOpt(${idx+1})">
+                            <input type="radio" name="opt" class="opt-radio" ${checked}>
+                            <div>${opt}</div>
+                         </div>`;
+            });
+        } else {
+            let val = answers[id] || '';
+            html += `Answer: <input type="number" class="num-input" value="${val}" oninput="typeNum(this.value)">`;
+        }
+        document.getElementById('options-area').innerHTML = html;
+        
+        renderPalette();
+        MathJax.typeset();
+    }
+
+    function clickOpt(val) {
+        answers[currentQ] = val;
+        // Auto update radio
+        let radios = document.getElementsByName('opt');
+        for(let r of radios) r.checked = false;
+        radios[val-1].checked = true;
+    }
+
+    function typeNum(val) {
+        answers[currentQ] = val;
+    }
+
+    function saveAndNext() {
+        if (answers[currentQ]) {
+            status[currentQ] = 2; // Answered
+        } else {
+            status[currentQ] = 1; // Not Answered
+        }
+        nextQ();
+    }
+
+    function markReview() {
+        if (answers[currentQ]) status[currentQ] = 4; // Ans + Mark
+        else status[currentQ] = 3; // Mark
+        nextQ();
+    }
+
+    function clearResp() {
+        delete answers[currentQ];
+        status[currentQ] = 1;
+        loadQ(currentQ);
+    }
+
+    function nextQ() {
+        if(currentQ < 75) loadQ(currentQ + 1);
+        else alert("End of Questions");
+    }
+
+    function renderPalette() {
+        let h = '';
+        db.forEach(q => {
+            let s = status[q.id];
+            let cls = '';
+            if (s===1) cls = 'st-1';
+            else if (s===2) cls = 'st-2';
+            else if (s===3) cls = 'st-3';
+            else if (s===4) cls = 'st-4';
+            
+            let border = (q.id === currentQ) ? 'border:2px solid black;' : '';
+            
+            h += `<div class="p-btn ${cls}" style="${border}" onclick="loadQ(${q.id})">${q.id}</div>`;
+        });
+        document.getElementById('p-grid').innerHTML = h;
+    }
+
+    function submitTest() {
+        if(!confirm("Are you sure you want to SUBMIT?")) return;
+        let text = "JEE 2026 Response Sheet\nCandidate: MD SHARIQUE KEYAM\n------------------\n";
+        db.forEach(q => {
+            let a = answers[q.id] ? answers[q.id] : "Not Answered";
+            text += `Q${q.id} (${q.sub}): ${a}\n`;
+        });
+        
+        let blob = new Blob([text], {type: "text/plain"});
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "JEE_Response_MD_SHARIQUE.txt";
+        a.click();
+    }
+</script>
+
+</body>
+</html>
